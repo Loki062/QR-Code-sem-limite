@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d18">
+
+    <title>QR Code Forever</title>
+    <meta name="description" content="Gere QR Codes estáticos, personalizados e sem prazo de validade.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="#" class="brand">
+            <span class="brand-icon">⌗</span>
+            <span>QR Code <strong>Forever</strong></span>
+        </a>
+
+        <div class="header-status">
+            <span class="status-dot"></span>
+            QR Codes estáticos
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="eyebrow">
+                <span>✦</span> GRATUITO E SEM EXPIRAÇÃO
+            </div>
+
+            <h1>Seus links.<br><span>Sempre acessíveis.</span></h1>
+
+            <p>
+                Transforme qualquer endereço em um QR Code personalizado.
+                Sem cadastro, sem mensalidade e sem prazo de validade.
+            </p>
+        </section>
+
+        <section class="workspace">
+
+            <div class="editor panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="step-label">01 / CONFIGURAÇÃO</span>
+                        <h2>Personalize seu QR Code</h2>
+                    </div>
+                    <span class="heading-icon">⚙</span>
+                </div>
+
+                <form id="qrForm">
+
+                    <div class="field">
+                        <label for="url">Endereço do site</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">↗</span>
+                            <input
+                                type="text"
+                                id="url"
+                                placeholder="https://seusite.com.br"
+                                autocomplete="url"
+                                required
+                            >
+                        </div>
+                        <small>Informe o link completo que deseja compartilhar.</small>
+                    </div>
+
+                    <div class="field">
+                        <label>Cor do QR Code</label>
+                        <div class="color-row">
+                            <div class="color-control">
+                                <input type="color" id="foreground" value="#111827">
+                                <span>Principal</span>
+                            </div>
+
+                            <div class="color-control">
+                                <input type="color" id="background" value="#ffffff">
+                                <span>Fundo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="dotStyle">Estilo dos pontos</label>
+                        <select id="dotStyle">
+                            <option value="square">Quadrado clássico</option>
+                            <option value="dots">Pontos arredondados</option>
+                            <option value="rounded">Quadrados arredondados</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="qrSize">Tamanho da imagem</label>
+                        <div class="size-row">
+                            <input type="range" id="qrSize" min="200" max="1000" step="100" value="500">
+                            <span id="sizeValue">500 px</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="logoInput">Logotipo no centro <span class="optional">OPCIONAL</span></label>
+                        <div class="upload-wrapper">
+                            <input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp">
+                            <span>＋ Adicionar imagem</span>
+                        </div>
+                        <small>Prefira uma imagem quadrada com fundo transparente.</small>
+                        <button type="button" id="removeLogo" class="remove-logo hidden">
+                            Remover logotipo
+                        </button>
+                    </div>
+
+                    <button type="submit" class="generate-button">
+                        <span>✦</span> Gerar QR Code
+                    </button>
+
+                    <p id="errorMessage" class="error-message" role="alert"></p>
+                </form>
+            </div>
+
+            <div class="preview panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="step-label">02 / RESULTADO</span>
+                        <h2>Seu QR Code</h2>
+                    </div>
+                    <span class="live-label">
+                        <span class="status-dot"></span> PREVIEW
+                    </span>
+                </div>
+
+                <div class="qr-area">
+                    <div class="qr-placeholder" id="qrPlaceholder">
+                        <div class="placeholder-icon">⌗</div>
+                        <strong>Seu QR Code aparecerá aqui</strong>
+                        <span>Insira um endereço e clique em gerar.</span>
+                    </div>
+
+                    <div id="qrCanvas" class="qr-canvas hidden"></div>
+                </div>
+
+                <div class="result-info">
+                    <div>
+                        <span class="info-label">TIPO DE CÓDIGO</span>
+                        <strong>Estático / Permanente*</strong>
+                    </div>
+                    <span class="permanent-badge">● SEM EXPIRAÇÃO</span>
+                </div>
+
+                <div class="download-actions">
+                    <button type="button" id="downloadPng" class="download-button primary" disabled>
+                        ↓ Baixar PNG
+                    </button>
+                    <button type="button" id="downloadSvg" class="download-button secondary" disabled>
+                        ↓ Baixar SVG
+                    </button>
+                </div>
+
+                <button type="button" id="copyUrl" class="copy-button" disabled>
+                    Copiar endereço original
+                </button>
+
+                <p class="preview-footnote">
+                    *O QR Code não expira. O endereço de destino precisa continuar ativo.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="benefits">
+            <div class="benefit">
+                <span>∞</span>
+                <div>
+                    <strong>Sem expiração</strong>
+                    <p>O código não depende de assinatura.</p>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <span>◈</span>
+                <div>
+                    <strong>Privacidade</strong>
+                    <p>O link é codificado diretamente na imagem.</p>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <span>↗</span>
+                <div>
+                    <strong>Download livre</strong>
+                    <p>Exporte em PNG ou SVG.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>QR Code Forever © 2026</span>
+        <span>Simples. Gratuito. Permanente.</span>
+    </footer>
+
+</body>
+</html>
